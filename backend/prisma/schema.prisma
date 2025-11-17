@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Resident {
+  id        Int      @id @default(autoincrement())
+  name      String
+  photo     String?  // путь к файлу в uploads или URL
+  createdAt DateTime @default(now())
+}
+
+model Performance {
+  id        Int      @id @default(autoincrement())
+  title     String
+  date      DateTime
+  place     String
+  image     String?  // путь к постеру
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  email     String?
+  message   String
+  createdAt DateTime @default(now())
+}

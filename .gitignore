@@ -1,0 +1,36 @@
+# Node
+node_modules/
+dist/
+build/
+.env
+.env.*.local
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vscode/
+.idea/
+
+# Vite / dev
+.vite/
+coverage/
+
+# Prisma / generated
+node_modules/.prisma/
+.prisma/
+
+# user uploads and runtime data — DO NOT commit
+backend/uploads/
+uploads/
+
+# OS and misc
+Thumbs.db
+desktop.ini
+
+# Logs
+logs
+*.log
+
+# lock files if you don't want them
+# package-lock.json

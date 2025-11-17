@@ -1,0 +1,757 @@
+:root{
+  --bg-900: #000;
+  --fg: #fff;
+  --muted: #bdbdbd;
+  --accent: #e6e6e6;
+  --input-bg: rgba(255,255,255,0.03);
+  --input-border: rgba(255,255,255,0.04);
+  --btn-bg: #fff;
+  --btn-fg: #000;
+}
+
+/* Header */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25));
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0.8rem 1rem;
+}
+
+/* Nav */
+.nav{
+  display:flex;
+  gap: clamp(12px, 3vw, 28px);
+  align-items:center;
+}
+.nav-link{
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 13px;
+  padding: 6px 8px;
+  transition: color .18s ease, transform .12s ease;
+  font-family: 'BatmanForeverAltCyr', Inter, system-ui, Arial;
+}
+.nav-link:hover{ color: var(--fg); transform: translateY(-1px); }
+.nav-link--active{
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 0 var(--fg);
+  border-radius: 2px;
+}
+
+/* Footer */
+.site-footer{
+  padding: 1.6rem 0;
+  text-align:center;
+  color: var(--muted);
+  background: linear-gradient(180deg, rgba(0,0,0,0.05), transparent);
+  margin-top: 3rem;
+}
+
+/* Sections */
+.section-title{
+  color: var(--fg);
+  font-size: clamp(18px, 3vw, 28px);
+  margin: 1.6rem 0;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: 'BatmanForeverAltCyr', Inter, system-ui, Arial;
+}
+
+/* Hero (главная) */
+.hero{
+  min-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 3rem 1.25rem;
+  background: radial-gradient(1200px 600px at 50% 20%, rgba(255,255,255,0.02), transparent 10%), linear-gradient(180deg, #000 0%, #070707 100%);
+  color: var(--fg);
+  text-align: center;
+}
+
+/* Logo wrapper and hover rays */
+/* The rays effect is implemented with two pseudo-elements:
+   - ::before = soft radial halo (fades in)
+   - ::after  = repeating-conic-gradient rays that rotate on hover/focus
+   The effect appears on hover or keyboard focus (accessibility). */
+.bat-wrap{
+  position: relative;
+  width: clamp(220px, 56vw, 920px);
+  max-width: 92vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto; /* allow focus/hover */
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft glowing halo already used behind the logo remains */
+.bat-wrap::before{
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.06), rgba(255,255,255,0.015) 30%, transparent 45%);
+  filter: blur(36px);
+  z-index: 0;
+  mix-blend-mode: screen;
+  opacity: 1;
+  transition: transform .5s cubic-bezier(.2,.9,.2,1), opacity .36s ease;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Rays layer (hidden by default) */
+.bat-wrap::after{
+  content: "";
+  position: absolute;
+  inset: -140%;
+  z-index: -1;
+  pointer-events: none;
+  /* repeating conic gradient creates the rays */
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255,255,255,0.12) 0deg 6deg,
+    rgba(255,255,255,0.04) 6deg 8deg,
+    transparent 8deg 18deg
+  );
+  filter: blur(18px) contrast(1.2);
+  transform: scale(0.98) rotate(0deg);
+  opacity: 0;
+  transition: opacity .36s ease, transform .6s cubic-bezier(.2,.9,.2,1);
+  mix-blend-mode: screen;
+  /* mask out center so rays don't overlap the immediate bat too much */
+  -webkit-mask-image: radial-gradient(circle at center, transparent 0%, black 28%, black 100%);
+  mask-image: radial-gradient(circle at center, transparent 0%, black 28%, black 100%);
+}
+
+/* Ensure the bat image sits above the rays */
+.bat-logo{
+  width: 100%;
+  height: auto;
+  filter: invert(1) drop-shadow(0 0 18px rgba(255,255,255,0.08));
+  transition: transform 360ms cubic-bezier(.2,.9,.2,1), filter 360ms ease;
+  animation: glow 3.6s ease-in-out infinite;
+  will-change: transform, filter;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover / focus states trigger the rays and slightly scale the logo */
+.bat-wrap:hover::after,
+.bat-wrap:focus::after,
+.bat-wrap:focus-within::after {
+  opacity: 1;
+  transform: scale(1.02) rotate(20deg);
+  animation: spin-slow 8s linear infinite;
+}
+
+.bat-wrap:hover .bat-logo,
+.bat-wrap:focus .bat-logo {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* Subtle expansion of halo on hover/focus */
+.bat-wrap:hover::before,
+.bat-wrap:focus::before {
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+/* Titles */
+.site-title{
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  user-select: none;
+}
+.site-title h1{
+  margin: 0;
+  font-size: clamp(16px, 4.6vw, 48px);
+  font-weight: normal;
+  color: var(--fg);
+  font-family: 'BatmanForeverAltCyr', Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.6);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.28em;
+}
+.tagline{
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: clamp(12px, 1.6vw, 18px);
+  opacity: 0.95;
+  font-family: 'BatmanForeverAltCyr', Inter, system-ui, Arial;
+}
+
+/* Gallery grid */
+.gallery-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 2.4rem;
+}
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.02);
+  padding: 1rem;
+  border-radius: 8px;
+  color: var(--fg);
+}
+.card-thumb{
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  height: 160px;
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6) inset;
+}
+
+/* Contact form / contact page */
+.contact {
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 200px);
+  color: var(--fg);
+}
+.contact p { margin-bottom: 1rem; color: var(--muted); }
+
+.contact a.contact-link {
+  color: var(--accent);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Form layout */
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap: 0.8rem;
+  max-width:640px;
+  margin-top: 1rem;
+}
+.contact-form label{
+  display:block;
+  font-weight:600;
+  margin-bottom: 0.4rem;
+  font-family: 'BatmanForeverAltCyr', Inter, system-ui, Arial;
+}
+.contact-form .field {
+  display:flex;
+  flex-direction:column;
+  gap:0.25rem;
+}
+.contact-form input,
+.contact-form textarea{
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--fg);
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  width: 100%;
+  resize: vertical;
+  font-family: 'BatmanForeverAltCyr', Inter, system-ui, Arial;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+/* Telegram CTA */
+.tg-row {
+  display:flex;
+  gap: 1rem;
+  align-items:center;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+}
+.tg-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.tg-btn {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  min-width: 180px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Submit button */
+.btn {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  cursor:pointer;
+  font-weight:700;
+  margin-top: 0.4rem;
+}
+
+/* Animations */
+@keyframes glow{
+  0%{
+    filter: invert(1) drop-shadow(0 0 6px rgba(255,255,255,0.04)) drop-shadow(0 0 22px rgba(255,255,255,0.03));
+    transform: translateY(0) scale(1);
+  }
+  50%{
+    filter: invert(1) drop-shadow(0 0 28px rgba(255,255,255,0.18)) drop-shadow(0 0 60px rgba(255,255,255,0.09));
+    transform: translateY(-6px) scale(1.02);
+  }
+  100%{
+    filter: invert(1) drop-shadow(0 0 6px rgba(255,255,255,0.04)) drop-shadow(0 0 22px rgba(255,255,255,0.03));
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes pulse{
+  0%{ opacity: .9; transform: scale(1); }
+  50%{ opacity: .6; transform: scale(1.04); }
+  100%{ opacity: .9; transform: scale(1); }
+}
+
+/* Rotation for rays */
+@keyframes spin-slow {
+  from { transform: scale(1.02) rotate(0deg); }
+  to { transform: scale(1.02) rotate(360deg); }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce){
+  .bat-logo, .bat-wrap::after, .bat-wrap::before, .nav-link { animation: none; transition: none; }
+  .bat-wrap:focus, .bat-wrap:hover { transform: none; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 560px) {
+  .tg-row { flex-direction: column; align-items: stretch; }
+  .tg-btn { width: 100%; }
+  .contact-form { max-width: 100%; }
+}
+/* ====== SAFE FIX: отключаем артефакты лучей, не ломая страницы ====== */
+
+/* Скрываем визуально слой лучей без radical overrides */
+.bat-wrap::after {
+  opacity: 0;
+  pointer-events: none;    /* не мешает кликам под логотипом */
+  transform: none;
+  animation: none;
+  background: none;
+  mask-image: none;
+}
+
+/* На hover/focus принудительно не включаем ::after */
+.bat-wrap:hover::after,
+.bat-wrap:focus::after,
+.bat-wrap:focus-within::after {
+  opacity: 0;
+  transform: none;
+  animation: none;
+}
+
+/* Оставляем мягкую подсветку ::before, но делаем её более аккуратной */
+.bat-wrap::before {
+  opacity: 0.9; /* можно снизить до 0.6 если слишком ярко */
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.04), rgba(255,255,255,0.01) 28%, transparent 44%);
+  filter: blur(28px);
+  transform: none;
+  animation: none;
+}
+
+/* Не отключаем pointer-events у .bat-wrap — это мешало интерактивности */
+.bat-wrap {
+  /* pointer-events: auto; */ /* оставляем поведение по умолчанию */
+  animation: none;
+}
+
+/* Backup: если пользователь предпочитает reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .bat-wrap, .bat-wrap::before, .bat-wrap::after, .bat-logo {
+    animation: none;
+    transition: none;
+  }
+}
+/* ====== Afisha + Residents styles (append this to the end of src/App.css) ====== */
+
+/* Afisha layout */
+.afisha-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .afisha-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Art block similar to main page (halo + soft glow) */
+.afisha-art-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.afisha-art {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.afisha-art-img {
+  width: 78%;
+  height: auto;
+  filter: invert(1) drop-shadow(0 0 18px rgba(255,255,255,0.06));
+  transition: transform .28s ease, filter .28s ease;
+  will-change: transform, filter;
+  display: block;
+  margin: 0 auto;
+}
+
+/* soft halo behind the art */
+.afisha-art::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.06), rgba(255,255,255,0.01) 28%, transparent 45%);
+  filter: blur(24px);
+  z-index: -1;
+  mix-blend-mode: screen;
+  opacity: 0.95;
+}
+
+/* small note under art */
+.afisha-note { margin-top: 6px; text-align: center; }
+
+/* Residents grid and cards */
+.residents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+.resident-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0.8rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.02);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.resident-card:focus,
+.resident-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  outline: none;
+}
+.resident-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.16);
+  font-weight: 700;
+  font-size: 18px;
+}
+.resident-initials { user-select: none; }
+.resident-name { font-weight: 700; font-size: 15px; }
+.resident-role { opacity: 0.9; }
+
+/* Afisha subscribe form small adjustments */
+.afisha-subscribe {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.afisha-subscribe input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color: var(--fg);
+  min-width: 220px;
+}
+
+/* Ensure consistent responsive behavior */
+@media (max-width: 560px) {
+  .afisha-art { max-width: 280px; }
+  .afisha-subscribe input { min-width: 140px; }
+}
+/* ===== Afisha (sole SVG) and Residents lightbox styles — append to App.css ===== */
+
+/* Afisha: крупная аккуратная SVG-иллюстрация, центрированная */
+.afisha-centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6vh 0;
+}
+.afisha-sole {
+  width: clamp(280px, 56vw, 720px);
+  height: auto;
+  display: block;
+  filter: invert(1) drop-shadow(0 18px 48px rgba(0,0,0,0.6)) drop-shadow(0 0 22px rgba(255,255,255,0.04));
+  transition: transform .5s ease, filter .36s ease;
+  will-change: transform, filter;
+  margin: 0 auto;
+}
+
+/* Subtle float/pulse on load to make it stylish */
+.afisha-sole {
+  animation: afishaFloat 6s ease-in-out infinite;
+}
+@keyframes afishaFloat {
+  0% { transform: translateY(0) scale(1); filter: invert(1) drop-shadow(0 12px 36px rgba(0,0,0,0.45)); }
+  50% { transform: translateY(-8px) scale(1.01); filter: invert(1) drop-shadow(0 28px 64px rgba(0,0,0,0.55)); }
+  100% { transform: translateY(0) scale(1); filter: invert(1) drop-shadow(0 12px 36px rgba(0,0,0,0.45)); }
+}
+
+/* Residents: remove roles and style cards already present */
+.residents-grid { margin-top: 0.6rem; }
+
+/* Lightbox / modal */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  padding: 24px;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  color: var(--fg);
+  outline: none;
+}
+.lightbox-close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--fg);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.lightbox-photo img { display: block; max-width: 100%; height: auto; }
+.lightbox-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* caption under photo */
+.lightbox-caption { margin-top: 12px; }
+
+/* Accessibility: hide visually helper (if present) */
+.hidden-visually {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Small screens */
+@media (max-width: 880px) {
+  .afisha-sole { width: clamp(220px, 72vw, 520px); }
+  .lightbox-content { padding: 12px; }
+  .lightbox-caption { font-size: 14px; }
+}
+/* ====== Доп. стили: изображения в резидентах и мини-постеры выступлений ====== */
+
+/* resident photo image inside card */
+.resident-photo img.resident-photo-img,
+.resident-photo .resident-photo-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* ensure placeholder initials are centered */
+.resident-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  font-weight: 700;
+  color: rgba(255,255,255,0.16);
+  font-size: 18px;
+}
+
+/* performance thumbnail images */
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* lightbox improvements: center placeholder initials */
+.lightbox-placeholder span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* small responsive tweak */
+@media (max-width: 560px) {
+  .resident-photo img.resident-photo-img,
+  .resident-initials {
+    width: 56px;
+    height: 56px;
+    font-size: 16px;
+  }
+}
+/* ====== FIX: make lightbox close button easy to hit and not overlapped ====== */
+
+/* Ensure lightbox content sits above everything inside overlay */
+.lightbox-overlay { z-index: 120; } /* keep original overlay */
+.lightbox-content {
+  position: relative;
+  z-index: 140; /* higher than overlay and images */
+  overflow: visible; /* allow expanded hit area to be clickable */
+}
+
+/* Big, easy-to-hit close button */
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;            /* visual button size */
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--fg);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 200;           /* ensure it sits above image/content */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  transition: background .12s ease, transform .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Invisible extra hit area so you don't need perfect precision */
+.lightbox-close::before {
+  content: "";
+  position: absolute;
+  inset: -8px;            /* expands clickable area by 8px on all sides */
+  border-radius: 12px;
+  background: transparent;
+  pointer-events: none;   /* actual clicks go to the button itself, but area is visually extended */
+}
+
+/* Hover / active states */
+.lightbox-close:hover,
+.lightbox-close:focus {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Larger touch target on small screens */
+@media (max-width: 560px) {
+  .lightbox-close {
+    width: 52px;
+    height: 52px;
+    top: 10px;
+    right: 10px;
+    border-radius: 10px;
+    font-size: 26px;
+  }
+  .lightbox-close::before { inset: -10px; }
+}
+
+/* Ensure the photo area does not create a stacking context above the close button */
+.lightbox-photo {
+  position: relative;
+  z-index: 120; /* lower than .lightbox-close (200) */
+}
+
+/* Keyboard accessibility: visible focus ring */
+.lightbox-close:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.6);
+}
+
+/* Safety fallback: if anything still overlays the button, increase z-index more */
+.lightbox-close--priority {
+  z-index: 9999 !important;
+}
+/* добавить в конец src/App.css */
+.contact-form .btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
