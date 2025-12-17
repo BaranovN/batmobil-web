@@ -1,0 +1,42 @@
+﻿services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: batmobil
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    working_dir: /app
+    command: ["node", "src/index.js"]
+    volumes:
+      - ./backend/uploads:/app/uploads
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@db:5432/batmobil?schema=public"
+      PORT: 4000
+      UPLOAD_DIR: ./uploads
+    ports:
+      - "4000:4000"
+      - "5555:5555"
+    depends_on:
+      - db
+
+  frontend:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./:/app:delegated
+    command: ["bash", "-lc", "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0"]
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:4000
+
+volumes:
+  db-data:

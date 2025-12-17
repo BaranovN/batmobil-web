@@ -1,0 +1,7 @@
+Set-Content -Path .\backend\.dockerignore -Value @'
+node_modules
+.env
+.DS_Store
+npm-debug.log
+yarn-error.log
+'@ -Encoding UTF8
